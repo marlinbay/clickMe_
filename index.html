@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evading circleRed</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #f0f0f0;
+    cursor: pointer;
+    position: relative;
+  }
+  #circleRed {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-color: red;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    color: white;
+    user-select: none;
+  }
+
+  #circleGreen {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-color: green;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    color: white;
+    user-select: none;
+  }
+
+  #myText {
+    position: absolute;   /* allows you to set top/left coordinates */
+    top: 300px;           /* distance from top of the screen */
+    left: 630px;          /* distance from left of the screen */
+    font-size: 24px;      /* optional: text size */
+    color: black;          /* optional: text color */
+    font-weight: bold;    /* optional: make text bold */
+}
+
+</style>
+</head>
+<body>
+<div id="circleRed">No</div>
+<div id="circleGreen">Yes</div>
+<div id="myText">Will you be my Valentine?</div>
+
+<script>
+const circleRed = document.getElementById('circleRed');
+const circleRedSize = 50; // same as width/height
+
+const circleGreen = document.getElementById('circleGreen');
+const circleGreenSize = 50; // same as width/height
+
+circleRed.style.left = (window.innerWidth / 2 - 25 +25) + "px"; // 25 = circleRedSize/2
+circleRed.style.top = (window.innerHeight / 2 - 25) + "px";
+
+circleGreen.style.left = (window.innerWidth / 2 - 25 -25) + "px"; // 25 = circleRedSize/2
+circleGreen.style.top = (window.innerHeight / 2 - 25) + "px";
+
+document.addEventListener('mousemove', (e) => {
+    const rect = circleRed.getBoundingClientRect();
+    const circleRedX = rect.left + circleRedSize / 2;
+    const circleRedY = rect.top + circleRedSize / 2;
+
+    let dx = circleRedX - e.clientX;
+    let dy = circleRedY - e.clientY;
+
+    const distance = Math.sqrt(dx*dx + dy*dy);
+    if(distance < 150) { // move only if mouse is close
+        dx /= distance;
+        dy /= distance;
+
+        let newX = circleRedX + dx * 20 - circleRedSize / 2;
+        let newY = circleRedY + dy * 20 - circleRedSize / 2;
+
+        // Keep inside window
+        newX = Math.min(Math.max(newX, 0), window.innerWidth - circleRedSize);
+        newY = Math.min(Math.max(newY, 0), window.innerHeight - circleRedSize);
+
+        circleRed.style.left = newX + 'px';
+        circleRed.style.top = newY + 'px';
+    }
+});
+
+circleGreen.addEventListener('click', () => {
+    alert("I love you hehehe it's a date!");
+});
+</script>
+</body>
+</html>
